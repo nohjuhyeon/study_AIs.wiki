@@ -74,6 +74,8 @@
   * 비선형 관계를 다룰 수 있고 데이터의 구조를 시각적으로 이해할 수 있음
 
 <details>
+<summary>codes</summary>
+
 |code|설명|비고|
 |--|--|--|
 |from sklearn.tree import DecisionTreeClassifier|결정트리 모델 불러오기|
