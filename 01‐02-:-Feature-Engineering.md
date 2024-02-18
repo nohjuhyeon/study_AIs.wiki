@@ -16,10 +16,42 @@
 * 연속형 데이터의 Scale을 맞추는 작업
 ### Standard Scaler
 * 모든 숫자 데이터를 평균 0/표준편차 1
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.preprocessing import StandardScaler | StandardScaler 불러오기||
+|standardScaler.fit(DataFrame[ ['column_name'] ])|data 학습시키기|데이터의 평균과 표준편차 기록<br>Series의 경우 1차원 배열이기 때문에 <br>Series_name.values.reshape(-1,1)로 넣어줘야 함|
+|standardScaler.transform(DataFrame[ ['column_name'] ])|데이터 정규화시키기|Series의 경우 1차원 배열이기 때문에 <br>Series_name.values.reshape(-1,1)로 넣어줘야 함|
+</details>
+
 ### Min Max Scaler
 * 모든 숫자 데이터를 최소값 0/최대값 1
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.preprocessing import MinMaxScaler|MinMaxScaler 불러오기||
+|minMaxScaler.fit(DataFrame[ ['column_name'] ])|data 학습시키기|데이터의 최솟값과 최댓값 기록<br>Series의 경우 1차원 배열이기 때문에 <br>Series_name.values.reshape(-1,1)로 넣어줘야 함|
+|minMaxScaler.transform(DataFrame[ ['column_name'] ])|데이터 정규화시키기|Series의 경우 1차원 배열이기 때문에 <br>Series_name.values.reshape(-1,1)로 넣어줘야 함|
+</details>
+
 ### Robust Scaler
 * 모든 숫자 데이터를 중앙값 0/IQR 1
+* 이상치가 많은 데이터 셋에서 사용
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.preprocessing import RobustScaler |RobustScaler 불러오기||
+|robustScaler.fit(DataFrame[ ['column_name'] ])|data 학습시키기|데이터의 중앙값과 IQR 기록<br>Series의 경우 1차원 배열이기 때문에 <br>Series_name.values.reshape(-1,1)로 넣어줘야 함|
+|robustScaler.transform(DataFrame[ ['column_name'] ])|데이터 정규화시키기|Series의 경우 1차원 배열이기 때문에 <br>Series_name.values.reshape(-1,1)로 넣어줘야 함|
+</details>
 
 ## Encoding 
 * 범주형 데이터를 연속형 숫자 데이터로 변환
