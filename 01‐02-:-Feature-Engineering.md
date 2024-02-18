@@ -29,6 +29,7 @@
 
 ### Min Max Scaler
 * 모든 숫자 데이터를 최소값 0/최대값 1
+
 <details>
 <summary>codes</summary>
 
@@ -58,6 +59,7 @@
 
 ### Label Encoding 
 * 범주형 데이터의 각 항목을 정수로 변환
+* 범주 간의 순서나 관계를 고려하는 경우에 사용될 수 있음
 
 <details>
 <summary>codes</summary>
@@ -75,6 +77,7 @@
 
 ### One Hot Encoding
 * 항목만큼 벡터화
+* 범주 간의 순서나 관계를 고려하지 않고 각 범주를 독립적으로 다루고자 할 때 사용될 수 있음
 
 <details>
 <summary>codes</summary>
@@ -95,7 +98,6 @@
 
 ## Hyper Parameter Tuning
 * 데이터를 학습할 때 알고리즘에 의해 발생하는 구조들을 사용자가 통제
-
 ### Hyper Parameter
 * 알고리즘 내 수학 구조 /학습을 수행하면서 발생하는 구조
 * Random Search : Random으로 부여해 가장 적절한 것 찾는 방법 
