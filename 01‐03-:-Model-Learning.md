@@ -14,11 +14,13 @@
 |--|--|--|
 |from sklearn import linear_model|선형 회귀 모델 불러오기|
 |linear_model.LinearRegression()|선형 회귀 모델 생성|
-|linearRegression.fit(data_x,data_y)|선형 회귀 모델에 주어진 데이터 학습|
-|linearRegression.predict(test_x)|test_x에 대한 예측 값 반환|
+|linearRegression.fit(feature_train,target_train)|선형 회귀 모델에 주어진 데이터 학습|feature_train : 참고할 데이터 <br> target_train : 예측할 데이터|
+|linearRegression.predict(feature_train)|feature_train에 대한 예측 값 반환|
 |linearRegression.coef_|각 입력 변수의 계수 값들을 배열 형태로 반환|이 계수 값은 해당 입력 변수가 출력 변수에 미치는 영향력을 나타냄 <br> 양수인 경우 해당 변수가 증가할수록 출력 변수도 증가 <br> 음수인 경우 해당 변수가 증가할수록 출력 변수는 감소|
 |linearRegression.intercept_|선형 회귀 모델에서의 절편 값 반환| 입력 변수가 0일 때의 출력 변수의 예측값을 나타내므로, 모델의 기본적인 위치나 평균 수준을 나타내는 역할을 함<br>절편 값을 통해 모델의 기본 예측 수준을 알 수 있음
 |(linearRegression.coef_ * data_set).sum() + linearRegression.intercept_| 선형 회귀 모델의 계수와 절편을 사용하여 입력 데이터에 대한 예측값 계산|
+</details>
+
 
 ### 분류(Classification, Y : 범주형) 
 * 특정 항목 구분 예측
