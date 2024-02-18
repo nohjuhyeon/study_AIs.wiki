@@ -146,7 +146,9 @@
 ### Over Sampling
 * 데이터의 비율이 많은 쪽으로 한쪽의 데이터를 늘려주는 기법
 * Random Over Sampling / SMOTE / ADASYN ...
-**SMOTE**
+* SMOTE
+  * 소수 클래스의 샘플을 합성하여 데이터의 균형을 맞추는 방법
+  * 소수 클래스의 샘플을 증강시키는 것만을 수행하므로, 다수 클래스의 샘플은 변경되지 않음
 
 <details>
 <summary>codes</summary>
@@ -155,5 +157,18 @@
 |--|--|--|
 |from imblearn.over_sampling import SMOTE|SMOTE 함수 불러오기||
 |SMOTE(sampling_strategy=0.8)|SMOTE 객체 설정하기|sampling_stategy : 소수 클래스의 샘플 수와 다수 클래스의 샘플 수의 비율|
+|overSampling.fit_resample(imbalance_features, imbalance_target)|sampling 실행하기|
+</details>
+
+* SMOTEENN
+  * SMOTE로 소수 클래스의 샘플을 증강하고, 그 후에 ENN을 사용하여 잘못 분류된 샘플을 제거
+  * 소수 클래스의 샘플을 증강하고, 동시에 잘못 분류된 샘플을 제거하여 데이터의 균형을 맞춤
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from imblearn.combine import SMOTEENN|SMOTEENN 함수 불러오기||
+|SMOTEENN(sampling_strategy=0.8)|SMOTEENN 객체 설정하기|sampling_stategy : 소수 클래스의 샘플 수와 다수 클래스의 샘플 수의 비율|
 |overSampling.fit_resample(imbalance_features, imbalance_target)|sampling 실행하기|
 </details>
