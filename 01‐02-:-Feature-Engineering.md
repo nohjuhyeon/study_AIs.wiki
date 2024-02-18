@@ -95,6 +95,25 @@
 
 ## Cross Validation(교차 검증)
 * 모든 학습 데이터를 교차로 바꿔 나가며 학습 수행
+* 모델의 성능을 평가하고 일반화 성능을 추정하기 위해 사용되는 기법
+### GridSearchCV
+* 머신러닝 모델에서 하이퍼파라미터 튜닝을 자동화하기 위해 사용되는 도구
+* 주어진 하이퍼파라미터 그리드(grid)에서 가능한 모든 조합을 시도하여 최적의 조합을 찾음
+* 먼저, 사용자가 지정한 하이퍼파라미터 그리드에서 가능한 모든 조합을 생성
+* 그런 다음, 각 조합에 대해 교차 검증을 수행하여 모델의 성능을 평가
+* 모든 조합에 대한 성능 평가가 완료되면, 최적의 조합과 그에 해당하는 모델을 반환
+* 사용자는 수동으로 하이퍼파라미터를 조합하고 모델을 훈련시키는 번거로움을 덜 수 있음
+* 또한, 모든 가능한 조합을 시도하기 때문에 최적의 조합을 찾을 확률이 높아짐
+* 그러나 그리드의 크기가 커질수록 계산 비용이 증가하므로 주의
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.model_selection import GridSearchCV|GridSearchCV 불러오기||
+|GridSearchCV(estimator_model,hyper_parameters, scoring = scoring, cv=int)|가능한 모든 하이퍼파라미터 조합에 대해 교차 검증을 수행하여 최적의 조합 찾기| estimator_model : 하이퍼파라미터를 튜닝하고자 하는 모델 객체<br> hyper_parameters : 하이퍼파라미터 그리드, 딕셔너리 형태로 전달 <br> scoring : 모델의 성능을 평가하기 위한 지표 <br> cv : 교차 검증을 위한 폴드 수|
+
 
 ## Hyper Parameter Tuning
 * 데이터를 학습할 때 알고리즘에 의해 발생하는 구조들을 사용자가 통제
