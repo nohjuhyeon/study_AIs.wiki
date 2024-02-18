@@ -6,24 +6,58 @@
 * 목표변수(Y)와 설명변수(X)간 관계 수식화하고, 새로운 설명변수(X)에 대해 목표변수(Y)를 예측하는 기법
 ### 회귀(Regression, Y : 연속형) 
 * 정확한 수치 예측
+* Linear Regression
+  * 선형 회귀 모델로, 입력 변수와 출력 변수 간의 선형 관계를 가정 
+  * 입력 변수의 선형 조합으로 출력 변수를 예측하는 모델
+  * 단일 선형 함수로 이루어진 모델로, 입력 변수와 계수(coefficients)의 가중합에 절편(intercept)을 더하여 예측값을 구함
+  * 선형 모델이기 때문에 변수의 계수 값들을 통해 변수의 영향력과 관계를 해석하기 쉬움.
+  * 데이터가 선형적인 관계를 가지고 있을 때 유용하게 사용될 수 있음
 
 <details>
 <summary>codes</summary>
 
 |code|설명|비고|
 |--|--|--|
-|from sklearn import linear_model|선형 회귀 모델 불러오기|
+|from sklearn import linear_model|선형 모델 불러오기|
 |linear_model.LinearRegression()|선형 회귀 모델 생성|
 |linearRegression.fit(feature_train,target_train)|선형 회귀 모델에 주어진 데이터 학습|feature_train : 참고할 데이터 <br> target_train : 예측할 데이터|
-|linearRegression.predict(feature_train)|feature_train에 대한 예측 값 반환|
-|linearRegression.coef_|각 입력 변수의 계수 값들을 배열 형태로 반환|이 계수 값은 해당 입력 변수가 출력 변수에 미치는 영향력을 나타냄 <br> 양수인 경우 해당 변수가 증가할수록 출력 변수도 증가 <br> 음수인 경우 해당 변수가 증가할수록 출력 변수는 감소|
-|linearRegression.intercept_|선형 회귀 모델에서의 절편 값 반환| 입력 변수가 0일 때의 출력 변수의 예측값을 나타내므로, 모델의 기본적인 위치나 평균 수준을 나타내는 역할을 함<br>절편 값을 통해 모델의 기본 예측 수준을 알 수 있음
+|linearRegression.predict(feature_train)|feature_train에 대한 예측 값 확인|
+|linearRegression.coef_|각 입력 변수의 계수 값들을 배열 형태로 확인|이 계수 값은 해당 입력 변수가 출력 변수에 미치는 영향력을 나타냄 <br> 양수인 경우 해당 변수가 증가할수록 출력 변수도 증가 <br> 음수인 경우 해당 변수가 증가할수록 출력 변수는 감소|
+|linearRegression.intercept_|선형 회귀 모델에서의 절편 값 확인### | 입력 변수가 0일 때의 출력 변수의 예측값을 나타내므로, 모델의 기본적인 위치나 평균 수준을 나타내는 역할을 함<br>절편 값을 통해 모델의 기본 예측 수준을 알 수 있음
 |(linearRegression.coef_ * data_set).sum() + linearRegression.intercept_| 선형 회귀 모델의 계수와 절편을 사용하여 입력 데이터에 대한 예측값 계산|
 </details>
 
+* RandomForestRegressor
+  * 앙상블 학습 방법 중 하나인 랜덤 포레스트(Random Forest)를 기반으로 한 회귀 모델
+  * 다수의 결정 트리(Decision Tree) 모델을 조합하여 예측을 수행
+  * 각 결정 트리는 입력 변수를 기반으로 예측을 수행하고, 이 예측값들의 평균 또는 투표를 통해 최종 예측값을 결정
+  * 앙상블 모델로 여러 개의 결정 트리를 사용하기 때문에 개별 트리의 해석은 어려움
+  * 변수의 상대적인 중요도를 추정할 수는 있지만, 정확한 변수의 영향력과 관계를 파악하기는 어려움
+  * 비선형적인 관계를 잘 처리하고, 변수들 간의 상호작용을 고려할 수 있는 강력한 모델
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.ensemble import RandomForestRegressor|랜덤포레스트 모델 불러오기|
+|randomForestRegressor.fit(feature_train,target_train)|랜덤포레스트 모델에 주어진 데이터 학습|feature_train : 참고할 데이터 <br> target_train : 예측할 데이터|
+|randomForestRegressor.predict(feature_train)|feature_train에 대한 예측 값 확인|
 
 ### 분류(Classification, Y : 범주형) 
 * 특정 항목 구분 예측
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn import linear_model|선형 모델 불러오기|
+|linear_model.LogisticRegression()|로지스틱 회귀 모델 생성|
+|logisticRegression.fit(feature_train,target_train)|로지스틱 회귀 모델에 주어진 데이터 학습|feature_train : 참고할 데이터 <br> target_train : 예측할 데이터|
+|logisticRegression.predict(feature_train)|feature_train에 대한 예측 값 확인|
+|logisticRegression.predict_proba(feature_train)|feature_train에 대한 예측 확률 확인|
+|logisticRegression.intercept_|feature_train에 대한 절편 확인|
+
 
 ## 비지도학습
 * 설명변수(X)들 간의 관계/연관성 등을 파악해 비슷한 데이터들이나 연관성 있는 데이터들끼리 묶는 기법
