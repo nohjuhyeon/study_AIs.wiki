@@ -113,7 +113,10 @@
 |--|--|--|
 |from sklearn.model_selection import GridSearchCV|GridSearchCV 불러오기||
 |GridSearchCV(estimator_model,hyper_parameters, scoring = scoring, cv=int)|가능한 모든 하이퍼파라미터 조합에 대해 교차 검증을 수행하여 최적의 조합 찾기| estimator_model : 하이퍼파라미터를 튜닝하고자 하는 모델 객체<br> hyper_parameters : 하이퍼파라미터 그리드, 딕셔너리 형태로 전달 <br> scoring : 모델의 성능을 평가하기 위한 지표 <br> cv : 교차 검증을 위한 폴드 수|
-
+|from sklearn.metrics import  make_scorer<br>make_scorer(scoring_params)|사용자 정의 평가 지표 생성|
+|grid_model.best_params_|최적의 조합|
+|grid_model.best_estimator_|최적의 조합에 해당하는 모델|
+|grid_model.scorer_|GridSearchCV 객체에서 사용된 평가 지표|
 
 ## Hyper Parameter Tuning
 * 데이터를 학습할 때 알고리즘에 의해 발생하는 구조들을 사용자가 통제
