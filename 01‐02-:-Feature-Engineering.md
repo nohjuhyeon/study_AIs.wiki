@@ -59,8 +59,36 @@
 ### Label Encoding 
 * 범주형 데이터의 각 항목을 정수로 변환
 
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.preprocessing import LabelEncoder |LabelEncoder 불러오기||
+|labelEncoder.fit(DataFrame['column_name'])|인코딩할 column 학습하기||
+|labelEncoder.transform(DataFrame['column_name'])|데이터 인코딩하기||
+|labelEncoder.classes_|인코딩한 카테고리 목록 보기||
+|labelEncoder.get_feature_names_out()|인코딩된 특성의 이름 목록 보기||
+|labelEncoder.transform(DataFrame['column_name']).toarray()|인코딩한 데이터를 배열 형태로 변환|
+|pd.DataFrame(data = encoder_array,columns = labelEncoder.get_features_names_out()|인코딩한 데이터 데이터 프레임으로 변환|
+</details>
+
 ### One Hot Encoding
 * 항목만큼 벡터화
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.preprocessing import OneHotEncoder|OneHotEncoder 불러오기||
+|oneHotEncoder.fit(DataFrame[ ['column_name'] ])|인코딩할 column 학습하기||
+|oneHotEncoder.transform(DataFrame[ ['column_name'] ])|데이터 인코딩하기||
+|oneHotEncoder.categories_|인코딩한 카테고리 목록 보기||
+|oneHotEncoder.get_feature_names_out()|인코딩된 특성의 이름 목록 보기||
+|oneHotEncoder.transform(DataFrame[ ['column_name'] ]).toarray()|인코딩한 데이터를 배열 형태로 변환|
+|pd.DataFrame(data = encoder_array,columns = oneHotEncoder.get_features_names_out()|인코딩한 데이터 데이터 프레임으로 변환|
+</details>
 
 ## Cross Validation(교차 검증)
 * 모든 학습 데이터를 교차로 바꿔 나가며 학습 수행
