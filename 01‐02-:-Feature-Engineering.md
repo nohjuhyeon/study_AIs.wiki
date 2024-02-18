@@ -117,6 +117,7 @@
 |grid_model.best_params_|최적의 조합|
 |grid_model.best_estimator_|최적의 조합에 해당하는 모델|
 |grid_model.scorer_|GridSearchCV 객체에서 사용된 평가 지표|
+</details>
 
 ## Hyper Parameter Tuning
 * 데이터를 학습할 때 알고리즘에 의해 발생하는 구조들을 사용자가 통제
@@ -132,6 +133,27 @@
 * 데이터의 비율이 적은 쪽으로 한쪽의 데이터를 줄여주는 기법
 * Random Under Sampling / Tomek's Link / KNN ....)
 
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from imblearn.under_sampling import NearMiss|NearMiss 함수 불러오기||
+|NearMiss(sampling_strategy=0.8)|NearMiss 객체 설정하기|sampling_stategy : 소수 클래스의 샘플 수와 다수 클래스의 샘플 수의 비율|
+|underSampling.fit_resample(imbalance_features, imbalance_target)|sampling 실행하기|
+</details>
+
 ### Over Sampling
 * 데이터의 비율이 많은 쪽으로 한쪽의 데이터를 늘려주는 기법
 * Random Over Sampling / SMOTE / ADASYN ...
+**SMOTE**
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from imblearn.over_sampling import SMOTE|SMOTE 함수 불러오기||
+|SMOTE(sampling_strategy=0.8)|SMOTE 객체 설정하기|sampling_stategy : 소수 클래스의 샘플 수와 다수 클래스의 샘플 수의 비율|
+|overSampling.fit_resample(imbalance_features, imbalance_target)|sampling 실행하기|
+</details>
