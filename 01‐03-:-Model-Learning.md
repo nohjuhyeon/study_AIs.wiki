@@ -88,8 +88,22 @@
 
 ## 비지도학습
 * 설명변수(X)들 간의 관계/연관성 등을 파악해 비슷한 데이터들이나 연관성 있는 데이터들끼리 묶는 기법
-* 군집분석(Clustering) : 서로 유사한 특성 데이터끼리 묶는 작업
 * 연관분석(ASSOciation Analysis) : 데이터 간 유사도를 계산해 서로 연관성 높은 데이터를 찾는 기법
+* 군집분석(Clustering) : 서로 유사한 특성 데이터끼리 묶는 작업
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.cluster import KMeans|cluster 모듈의 KMeans 클래스 사용||
+|KMeans(n_clusters=3)|K-Means 클러스터링 모델을 생성| n_clusters : K-Means 클러스터링에서 생성할 클러스터의 개수|
+|KMeans.fit(feature_train)|K-Means 모델에 주어진 데이터 학습|
+|KMeans.predict(test_x)|test_x 에 대한 예측값 확인|
+|KMeans.cluster_centers_|K-Means 클러스터링 모델에서 학습된 클러스터 중심점(centroid)의 좌표 확인| 이를 통해 클러스터 중심점의 위치를 분석하거나 시각화하는 등의 작업을 수행
+|KMeans.inertia_|클러스터링 결과로 형성된 클러스터들의 응집도(cohesion)|, 클러스터 내의 데이터 포인트들이 중심점 주변에 모여있고, 클러스터끼리는 거리가 멀어질수록 값이 작아짐<br> 클러스터링의 성능을 평가하고 비교하는 데 활용 <br> 일반적으로 inertia_ 값이 작을수록 좋은 클러스터링 결과로 판단<br> 그러나 inertia_ 값 자체만으로는 클러스터의 개수나 데이터의 분포에 대한 정보를 제공하지 않으므로, 다른 평가 지표와 함께 고려|
+</details>
+
+
 
 ## 강화 학습 
 * 컴퓨터 시뮬레이션을 통해 주어진 환경에 대해 보상이 좋은 방향으로 학습하는 기법
