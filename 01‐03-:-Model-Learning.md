@@ -43,9 +43,16 @@
 |from sklearn.ensemble import RandomForestRegressor|랜덤포레스트 모델 불러오기|
 |randomForestRegressor.fit(feature_train,target_train)|랜덤포레스트 모델에 주어진 데이터 학습|feature_train : 참고할 데이터 <br> target_train : 예측할 데이터|
 |randomForestRegressor.predict(feature_train)|feature_train에 대한 예측 값 확인|
+</details>
 
 ### 분류(Classification, Y : 범주형) 
 * 특정 항목 구분 예측
+* Logistic Regression
+  * 선형 분류 알고리즘으로, 입력 변수의 선형 결합을 통해 확률을 예측, 로지스틱 함수를 사용하여 예측값을 0과 1 사이의 확률로 변환
+  * 모델의 계수(coefficient)를 통해 변수의 영향력을 해석할 수 있음
+  * 선형 모델이기 때문에 과적합 경향이 적고, 적은 데이터에서도 잘 동작할 수 있음
+  * 선형 관계를 전제로 하고 해석 가능성이 높음
+
 <details>
 <summary>codes</summary>
 
@@ -57,7 +64,25 @@
 |logisticRegression.predict(feature_train)|feature_train에 대한 예측 값 확인|
 |logisticRegression.predict_proba(feature_train)|feature_train에 대한 예측 확률 확인|
 |logisticRegression.intercept_|feature_train에 대한 절편 확인|
+</details>
 
+* Decision Tree Classifer
+  * 결정 트리 기반의 분류 알고리즘으로, 입력 변수에 대한 일련의 질문을 통해 데이터를 분할하고 예측
+  * 트리 구조에서 각 노드는 특정 조건에 따라 데이터를 분류
+  * 결정 트리는 질문과 분할에 따라 데이터를 구분하므로 각 노드의 조건과 분할 규칙을 통해 예측을 해석할 수 있음
+  * 트리의 깊이가 깊어지면 과적합될 가능성이 높기 때문에, 적절한 가지치기(pruning) 또는 최대 깊이(max_depth) 설정이 필요
+  * 비선형 관계를 다룰 수 있고 데이터의 구조를 시각적으로 이해할 수 있음
+
+<details>
+|code|설명|비고|
+|--|--|--|
+|from sklearn.tree import DecisionTreeClassifier|결정트리 모델 불러오기|
+|decisionTreeClassifier.fit(feature_train,target_train)|결정트리 회귀 모델에 주어진 데이터 학습|feature_train : 참고할 데이터 <br> target_train : 예측할 데이터|
+|decisionTreeClassifier.predict(feature_train)|feature_train에 대한 예측 값 확인|
+|decisionTreeClassifier.predict_proba(feature_train)|feature_train에 대한 예측 확률 확인|
+|from sklearn.tree import plot_tree|plot_tree 함수 불러오기|
+|plot_tree(DecisionTreeClassifier(), feature_names=feature_train.columns.to_list(), filled=True)|결정 트리 모델 시각화|결정 트리 모델의 구조와 각 노드에서 사용된 특징, 클래스 등을 시각적으로 확인할 수 있는 시각화 결과 출력 <br> 모델이 어떻게 결정을 내리는지 이해할 수 있음<br>filled = True : 노드의 색상을 글래스별로 구분|
+</details>
 
 ## 비지도학습
 * 설명변수(X)들 간의 관계/연관성 등을 파악해 비슷한 데이터들이나 연관성 있는 데이터들끼리 묶는 기법
