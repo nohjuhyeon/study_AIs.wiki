@@ -55,7 +55,13 @@
 |accuracy_score(target_train, model.predict(features_train))|정확도 점수 가져오기|값이 1에 가까울수록 모델의 분류 성능이 좋음|
 </details>
 
-### 2. 오차 행렬(Confusion Matrix) 
+### 2. 정밀도와 재현율
+* 정밀도 : 모델이 양성이라고 예측한 샘플 중 실제로 양성인 샘플의 비율
+* 재현율 : 실제 양성인 샘플 중 모델이 양성이라고 정확히 예측한 샘플의 비율
+* 정밀도는 거짓 양성을 줄이는 데 초점을 두고, 재현율은 거짓 음성을 줄이는 데 초점을 둠
+* 이 두 지표는 상호 보완적인 특성을 가지고 있음
+
+### 3. 오차 행렬(Confusion Matrix) 
 * 분류 모델의 성능을 평가하기 위해 사용하는 행렬
 * 실제 클래스와 예측한 클래스의 조합에 따라 TRUE POSITIVE, TRUE Negative, False Positive, False Negative의 개수를 나타냄
   * TN : 실제값이 Negative이고 예측값이 Negative
@@ -75,12 +81,6 @@
 |from sklearn.metrics import confusion_matrix|오차 행렬 모듈 가져오기||
 |confusion_matrix(target_train, target_train_predict)|오차 행렬 결과값 확인|[[TN, FP][FN,TP]]|
 </details>
-
-### 3. 정밀도와 재현율
-* 정밀도 : 모델이 양성이라고 예측한 샘플 중 실제로 양성인 샘플의 비율
-* 재현율 : 실제 양성인 샘플 중 모델이 양성이라고 정확히 예측한 샘플의 비율
-* 정밀도는 거짓 양성을 줄이는 데 초점을 두고, 재현율은 거짓 음성을 줄이는 데 초점을 둠
-* 이 두 지표는 상호 보완적인 특성을 가지고 있음
 
 ### 4. F1 스코어
 * 정밀도와 재현율의 조화 평균으로 계산되는 지표
