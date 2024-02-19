@@ -7,9 +7,18 @@
 * 평균 제곱 오차(Mean Squared Error), 평균 절대 오차(Mean Absolute Error), 결정 계수(Coefficient of Determination) 등이 사용
 * 이들은 예측값과 실제값의 차이를 측정하여 모델의 예측 성능을 평가
 
-### 결정 계수 (Coefficient of Determination)
+### 결정 계수 (Coefficient of Determination; R2 score)
+* 모델이 얼마나 잘 데이터를 설명하는지를 나타내는 지표
+* 예측 값의 변동을 실제 값의 변동으로 나눈 값 
+* 0-1 사이의 값을 가지며, 값이 1에 가까울수록 모델이 데이터를 잘 설명
 
 ### 평균 제곱 오차(Mean Squared Error)
+* 예측 값과 실제 값의 차이를 제곱하여 평균한 값
+* 값이 작을수록 모델의 예측이 정확
+
+### 평균 절대 오차(Mean Absolute Error)
+* 예측 값과 실제 값의 차이를 절댓값으로 변환하여 평균한 값
+* 값이 작을수록 모델의 예측이 정확
 
 ## 정확도(Accuracy)
 * 모델이 정확하게 예측한 샘플의 비율로, 전체 예측 결과 중 올바른 예측의 비율
