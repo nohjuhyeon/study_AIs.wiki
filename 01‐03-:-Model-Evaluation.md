@@ -44,6 +44,16 @@
 * 분류 시 많이 사용도는 평가 지표
 * 데이터가 불균형한 경우에는 정확도만으로는 모델의 성능을 올바르게 평가하기 어려울 수 있음
 
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.metrics import accuracy_score|accuracy_score 함수 불러오기|
+|accuracy_score(target_train, target_train_predict)|정확도 점수 가져오기|값이 1에 가까울수록 모델의 분류 성능이 좋음|
+</details>
+
 ## 오차 행렬(Confusion Matrix) 
 * 분류 모델의 성능을 평가하기 위해 사용하는 행렬
 * 실제 클래스와 예측한 클래스의 조합에 따라 TRUE POSITIVE, TRUE Negative, False Positive, False Negative의 개수를 나타냄
