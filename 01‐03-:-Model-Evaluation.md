@@ -93,5 +93,5 @@
 |code|설명|비고|
 |--|--|--|
 |from sklearn.metrics import classification_report|classification report 모듈 가져오기||
-|classification_report(target_train,target_train_predict)|성능 지표 확인|
+|classification_report(target_train,target_train_predict)|성능 지표 확인|precision : 정밀도 <br> recall : 재현율 <br> accuracy : 정확도 <br> macro avg : 매크로 평균 <br> weighted avg : 가중 평균|
 </details>
