@@ -14,7 +14,7 @@
 
 ## Scaling
 * 연속형 데이터의 Scale을 맞추는 작업
-### Standard Scaler
+### 1. Standard Scaler
 * 모든 숫자 데이터를 평균 0/표준편차 1
 
 <details>
@@ -27,7 +27,7 @@
 |standardScaler.transform(DataFrame[ ['column_name'] ])|데이터 정규화시키기|Series의 경우 1차원 배열이기 때문에 <br>Series_name.values.reshape(-1,1)로 넣어줘야 함|
 </details>
 
-### Min Max Scaler
+### 2. Min Max Scaler
 * 모든 숫자 데이터를 최소값 0/최대값 1
 
 <details>
@@ -40,7 +40,7 @@
 |minMaxScaler.transform(DataFrame[ ['column_name'] ])|데이터 정규화시키기|Series의 경우 1차원 배열이기 때문에 <br>Series_name.values.reshape(-1,1)로 넣어줘야 함|
 </details>
 
-### Robust Scaler
+### 3. Robust Scaler
 * 모든 숫자 데이터를 중앙값 0/IQR 1
 * 이상치가 많은 데이터 셋에서 사용
 
@@ -57,7 +57,7 @@
 ## Encoding 
 * 범주형 데이터를 연속형 숫자 데이터로 변환
 
-### Label Encoding 
+### 1. Label Encoding 
 * 범주형 데이터의 각 항목을 정수로 변환
 * 범주 간의 순서나 관계를 고려하는 경우에 사용될 수 있음
 
@@ -75,7 +75,7 @@
 |pd.DataFrame(data = encoder_array,columns = labelEncoder.get_features_names_out()|인코딩한 데이터 데이터 프레임으로 변환|
 </details>
 
-### One Hot Encoding
+### 2. One Hot Encoding
 * 항목만큼 벡터화
 * 범주 간의 순서나 관계를 고려하지 않고 각 범주를 독립적으로 다루고자 할 때 사용될 수 있음
 
@@ -96,7 +96,7 @@
 ## Cross Validation(교차 검증)
 * 모든 학습 데이터를 교차로 바꿔 나가며 학습 수행
 * 모델의 성능을 평가하고 일반화 성능을 추정하기 위해 사용되는 기법
-### GridSearchCV
+### 1. GridSearchCV
 * 머신러닝 모델에서 하이퍼파라미터 튜닝을 자동화하기 위해 사용되는 도구
 * 주어진 하이퍼파라미터 그리드(grid)에서 가능한 모든 조합을 시도하여 최적의 조합을 찾음
 * 먼저, 사용자가 지정한 하이퍼파라미터 그리드에서 가능한 모든 조합을 생성
@@ -129,7 +129,7 @@
 ## Imbalanced Data Sampling
 * 분류모델에서 Dataset 비율이 차이나는 경우, 항목 빈도수가 많거나 적은 쪽으로 비율 맞추어 학습하는 기법
 
-### Under Sampling
+### 1. Under Sampling
 * 데이터의 비율이 적은 쪽으로 한쪽의 데이터를 줄여주는 기법
 * Random Under Sampling / Tomek's Link / KNN ....)
 
@@ -143,7 +143,7 @@
 |underSampling.fit_resample(imbalance_features, imbalance_target)|sampling 실행하기|
 </details>
 
-### Over Sampling
+### 2. Over Sampling
 * 데이터의 비율이 많은 쪽으로 한쪽의 데이터를 늘려주는 기법
 * Random Over Sampling / SMOTE / ADASYN ...
 * SMOTE
