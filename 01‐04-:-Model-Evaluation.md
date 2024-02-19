@@ -12,9 +12,28 @@
 * 예측 값의 변동을 실제 값의 변동으로 나눈 값 
 * 0-1 사이의 값을 가지며, 값이 1에 가까울수록 모델이 데이터를 잘 설명
 
-### 평균 제곱 오차(Mean Squared Error)
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.metrics import r2_score|r2_score 함수 불러오기||
+|r2_score(target_train, model.predict(features_train)|결정 계수 값 확인||
+</details>
+
+### 평균 제곱 오차(Mean Squared Error; MSE)
 * 예측 값과 실제 값의 차이를 제곱하여 평균한 값
+* 모델의 에러율을 확인
 * 값이 작을수록 모델의 예측이 정확
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.metrics import mean_squared_error|MSE 함수 불러오기|값이 1에 가까울수록 성능 좋음|
+|mean_squared_error(target_train, model.predict(features_train)|평균 제곱 오차 값 확인|값이 작을수록 성능 좋음|
+</details>
 
 ### 평균 절대 오차(Mean Absolute Error)
 * 예측 값과 실제 값의 차이를 절댓값으로 변환하여 평균한 값
