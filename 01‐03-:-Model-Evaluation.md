@@ -56,8 +56,14 @@
 ## 오차 행렬(Confusion Matrix) 
 * 분류 모델의 성능을 평가하기 위해 사용하는 행렬
 * 실제 클래스와 예측한 클래스의 조합에 따라 TRUE POSITIVE, TRUE Negative, False Positive, False Negative의 개수를 나타냄
-* 
+  * TN : 실제값이 Negative이고 예측값이 Negative
+  * FP : 실제값이 Negative이고 예측값이 Positive
+  * FN : 실제값이 Positive이고 예측값은 Negative 
+  * TP는 실제값이 Positive이고 예측값도 Positive
 * 오차 행렬을 통해 정확도 외에도 정밀도, 재현율, F1 스코어 등 다른 평가 지표를 계산할 수 있음 
+  * 정밀도 : TP / (TP + FP)
+  * 재현율 : TP / (TP + FN)
+  * F1 score : (2 X 정밀도 X 재현율) / (정밀도 + 재현율)
 
 <details>
 <summary>codes</summary>
@@ -65,7 +71,7 @@
 |code|설명|비고|
 |--|--|--|
 |from sklearn.metrics import confusion_matrix|오차 행렬 모듈 가져오기||
-|confusion_matrix(target_train, target_train_predict)|오차 행렬 결과값 확인|[[TN, FP][FN,TP]]<br>TN : 실제값이 Negative이고 예측값이 Negative<br>FP : 실제값이 Negative이고 예측값이 Positive<br>FN : 실제값이 Positive이고 예측값은 Negative <br> TP는 실제값이 Positive이고 예측값도 Positive|
+|confusion_matrix(target_train, target_train_predict)|오차 행렬 결과값 확인|[[TN, FP][FN,TP]]|
 </details>
 
 ## 정밀도와 재현율
@@ -78,3 +84,12 @@
 * 정밀도와 재현율의 조화 평균으로 계산되는 지표
 * 불균형한 클래스 분포에서 모델의 성능을 평가할 때 유용하게 사용
 * F1 스코어는 정밀도와 재현율이 모두 높을수록 1에 가까운 값을 가지며, 하나의 지표로 모델의 성능을 종합적으로 평가할 수 있음
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.metrics import classification_report|classification report 모듈 가져오기||
+|classification_report(target_train,target_train_predict)|성능 지표 확인|
+</details>
