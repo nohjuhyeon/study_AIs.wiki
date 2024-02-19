@@ -18,7 +18,7 @@
 |code|설명|비고|
 |--|--|--|
 |from sklearn.metrics import r2_score|r2_score 함수 불러오기||
-|r2_score(target_train, model.predict(features_train)|결정 계수 값 확인||
+|r2_score(target_train, model.predict(features_train))|결정 계수 값 확인||
 </details>
 
 ### 2. 평균 제곱 오차(Mean Squared Error; MSE)
@@ -32,7 +32,7 @@
 |code|설명|비고|
 |--|--|--|
 |from sklearn.metrics import mean_squared_error|MSE 함수 불러오기|값이 1에 가까울수록 성능 좋음|
-|mean_squared_error(target_train, model.predict(features_train)|평균 제곱 오차 값 확인|값이 작을수록 성능 좋음|
+|mean_squared_error(target_train, model.predict(features_train))|평균 제곱 오차 값 확인|값이 작을수록 성능 좋음|
 </details>
 
 ### 3. 평균 절대 오차(Mean Absolute Error)
@@ -51,7 +51,7 @@
 |code|설명|비고|
 |--|--|--|
 |from sklearn.metrics import accuracy_score|accuracy_score 함수 불러오기|
-|accuracy_score(target_train, target_train_predict)|정확도 점수 가져오기|값이 1에 가까울수록 모델의 분류 성능이 좋음|
+|accuracy_score(target_train, model.predict(features_train))|정확도 점수 가져오기|값이 1에 가까울수록 모델의 분류 성능이 좋음|
 </details>
 
 ## 오차 행렬(Confusion Matrix) 
