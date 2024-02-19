@@ -44,7 +44,6 @@
 * 분류 시 많이 사용도는 평가 지표
 * 데이터가 불균형한 경우에는 정확도만으로는 모델의 성능을 올바르게 평가하기 어려울 수 있음
 
-
 <details>
 <summary>codes</summary>
 
@@ -57,7 +56,17 @@
 ## 오차 행렬(Confusion Matrix) 
 * 분류 모델의 성능을 평가하기 위해 사용하는 행렬
 * 실제 클래스와 예측한 클래스의 조합에 따라 TRUE POSITIVE, TRUE Negative, False Positive, False Negative의 개수를 나타냄
+* 
 * 오차 행렬을 통해 정확도 외에도 정밀도, 재현율, F1 스코어 등 다른 평가 지표를 계산할 수 있음 
+
+<details>
+<summary>codes</summary>
+
+|code|설명|비고|
+|--|--|--|
+|from sklearn.metrics import confusion_matrix|오차 행렬 모듈 가져오기||
+|confusion_matrix(target_train, target_train_predict)|오차 행렬 결과값 확인|[[TN, FP][FN,TP]]<br>TN : 실제값이 Negative이고 예측값이 Negative<br>FP : 실제값이 Negative이고 예측값이 Positive<br>FN : 실제값이 Positive이고 예측값은 Negative <br> TP는 실제값이 Positive이고 예측값도 Positive|
+</details>
 
 ## 정밀도와 재현율
 * 정밀도 : 모델이 양성이라고 예측한 샘플 중 실제로 양성인 샘플의 비율
